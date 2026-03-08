@@ -1,10 +1,9 @@
 # Orchestra
 
-A macOS app that listens to your system audio and visualizes which musical instruments are playing — in real time — using an animated orchestra seating layout.
+A macOS app that listens to your system audio and visualizes which musical instruments are playing in real time, using an animated orchestra seating layout.
 
 ![Platform](https://img.shields.io/badge/platform-macOS-blue)
 ![Swift](https://img.shields.io/badge/language-Swift-orange)
-![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
 
@@ -118,19 +117,6 @@ Orchestra/
     └── export_coreml.py            # PyTorch → CoreML export
 ```
 
----
-
-## Instrument Classes
-
-| Section | Instruments |
-|---|---|
-| Strings | Violin, Cello, Bass |
-| Woodwinds | Flute, Clarinet, Saxophone |
-| Brass | Trumpet |
-| Keyboards | Piano, Organ, Accordion |
-| Guitars | Acoustic Guitar, Electric Guitar |
-| Percussion | Drums, Cymbals, Mallet Percussion (Marimba) |
-| Other | Voice, Banjo, Mandolin, Ukulele, Synthesizer |
 
 ---
 
@@ -140,7 +126,8 @@ If you want to retrain the model with your own data:
 
 1. Install Python dependencies:
    ```bash
-   pip install torch librosa coremltools scikit-learn numpy scipy
+   cd orchestra_ml
+   pip install -r requirements.txt
    ```
 
 2. Download the training datasets and place them as follows:
@@ -153,9 +140,9 @@ If you want to retrain the model with your own data:
    - Download from [Zenodo](https://zenodo.org/records/1432913)
    - Place at `orchestra_ml/data/openmic-2018/`
 
-3. Run training:
+3. Run data preprocessing and training:
    ```bash
-   cd orchestra_ml
+   python preprocess.py
    python train.py
    ```
 
@@ -166,20 +153,5 @@ If you want to retrain the model with your own data:
 
 5. Replace `Orchestra/InstrumentClassifier.mlpackage` with the newly exported model.
 
----
 
-## Technologies
 
-- **SwiftUI** — declarative UI
-- **ScreenCaptureKit** — system audio capture
-- **CoreML** — on-device inference
-- **Accelerate / vDSP** — high-performance FFT and signal processing
-- **AVFoundation** — audio resampling
-- **Combine** — reactive state management
-- **PyTorch + coremltools** — model training and export
-
----
-
-## License
-
-MIT License. See [LICENSE](LICENSE) for details.
